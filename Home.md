@@ -1,1 +1,3 @@
-Welcome to the workshop-java-docker-k8s-20220420 wiki!
+## List of workshops
+* [Deploy with Docker Swarm](docker_swarm)
+* [Deploy with Kubernetes](kubernetes)
