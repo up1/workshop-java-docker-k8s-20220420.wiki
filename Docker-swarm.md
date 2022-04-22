@@ -1,4 +1,6 @@
 ## Working with [Docker Swarm Mode](https://docs.docker.com/engine/swarm/)
+* [Nodes](https://docs.docker.com/engine/swarm/how-swarm-mode-works/nodes/)
+* [Service](https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/)
 * use [docker-compose](https://docs.docker.com/compose/compose-file/compose-file-v3/)
 
 ## Deploy on Single Node
