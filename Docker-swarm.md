@@ -69,10 +69,12 @@ $docker swarm leave --force
 ```
 
 ## Testing on Play with Docker 2 Nodes
-# 1. Go to Play with Docker (PWD) and create 2 nodes/instances
+
+### 1. Go to Play with Docker (PWD) and create 2 nodes/instances
 https://labs.play-with-docker.com/
 
-# 2. Create first node as Manager
+### 2. Create first node as Manager
+```
 $docker swarm init --advertise-addr=<ip of node>
 
 Swarm initialized: current node (q8mr6r2uesw115a0w823kfa5z) is now a manager.
@@ -82,44 +84,55 @@ To add a worker to this swarm, run the following command:
     docker swarm join --token SWMTKN-1-04dvvo8bh7aj7xvzwjcy9eoebr70cyh5xkfbm5ba7g5br7d3ma-2qultwrc7nsn968ozr7scbn94 192.168.0.33:2377
 
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+```
 
-# 3. Add Worker to swarm
+### 3. Add Worker to swarm
 
 
-# 4. Go to manager node and see all nodes
+### 4. Go to manager node and see all nodes
+```
 $docker node ls
 
 ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      ENGINE VERSION
 q8mr6r2uesw115a0w823kfa5z *   node1               Ready               Active              Leader              18.03.1-ce
 bm6h8ed45fp26mva5o3bcnbtt     node2               Ready               Active               18.03.1-ce
+```
 
-# Deploy stack with docker-compose file
-$wget https://raw.githubusercontent.com/up1/course-introduction-docker/master/demo/swarm/docker-compose.yml
+### 5. Deploy stack with docker-compose file
+```
 $docker stack deploy --compose-file docker-compose.yml demostack
 $docker stack services demostack
 
 ID                  NAME                MODE                REPLICAS            IMAGE                  PORTS
 ymtgnsv49jj6        demostack_web       replicated          1/1                 somkiat/hello:latest   *:8080->8080/tcp
+```
 
-
-# 5. Scaling and Testing
-$docker service scale demostack_web=5
+### 6. Scaling and Testing
+```
+$docker service scale demostack_api=5
 $docker service ls
 $docker node ps
+```
 
-# List containers from all nodes
+List containers from all nodes
+```
 $docker node ps $(docker node ls -q)
+```
 
-# 6. Delete services
+### 7. Delete all resources
+
+```
+// Delete service
 $docker service rm <service name>
 
-# 7. Delete stack
+// Delete stack
 $docker stack rm demostack
 
-# 8. Leave node from Swarm
+// Leave node from Swarm
 $docker swarm leave --force
 
-# 9. Check and remove node from swarm
+// Check and remove node from swarm
 $docker node ps
 $docker node ls
 $docker node rm node2
+```
